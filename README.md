@@ -4,7 +4,7 @@ Desktop-first employment application form UI for Nonthavej Hospital, based on fo
 
 ## Features
 
-- 11 navigable application sections
+- Single-page layout with 11 anchor-linked application sections
 - Thai/English form labels
 - Repeatable education, employment, training, language, child, and reference records
 - Conditional fields and automatic age calculation

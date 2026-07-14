@@ -36,76 +36,105 @@ function cardWith(fieldName) {
   return field?.closest('.card') || null;
 }
 
-function assignSections() {
-  const map = [
-    ['position', '1'], ['firstName', '2'], ['presentAddress', '2,3'], ['marital', '3,4'],
-    ['eduLevel[]', '5'], ['employer[]', '6'], ['course[]', '7'], ['englishSpeak', '8'],
-    ['sourceType', '8'], ['activities', '7,9'], ['relative', '10'], ['selfIntroduction', '10'],
-    ['consent1', '11'], ['hrOfficer', '11']
-  ];
-  map.forEach(([field, sections]) => {
-    const card = cardWith(field);
-    if (card) card.dataset.sections = sections;
-  });
-  document.querySelector('#reviewSummary')?.closest('.card')?.setAttribute('data-sections', '11');
-}
-
 const familyCard = cardWith('marital');
 const activityReferenceCard = cardWith('activities');
 const contactAddressCard = cardWith('presentAddress');
 
-function setSpecialSectionModes() {
-  contactAddressCard?.classList.toggle('contact-mode', currentStep === 2);
-  contactAddressCard?.classList.toggle('address-mode', currentStep === 3);
-  const contactTitle = contactAddressCard?.querySelector('.card-title h3');
-  const contactSubtitle = contactAddressCard?.querySelector('.card-title p');
-  if (contactTitle) contactTitle.textContent = currentStep === 2 ? 'ข้อมูลการติดต่อ' : 'ที่อยู่';
-  if (contactSubtitle) contactSubtitle.textContent = currentStep === 2 ? 'Contact information' : 'Address information';
-
-  familyCard?.classList.toggle('family-status-mode', currentStep === 3);
-  familyCard?.classList.toggle('family-family-mode', currentStep === 4);
-  const familyDetails = familyCard?.querySelector('details');
-  if (familyDetails) familyDetails.open = currentStep === 4;
-
-  activityReferenceCard?.classList.toggle('activities-mode', currentStep === 7);
-  activityReferenceCard?.classList.toggle('references-mode', currentStep === 9);
+function makeActivitiesCard() {
+  const activitiesField = activityReferenceCard?.querySelector(':scope > .field');
+  if (!activitiesField) return null;
+  const activityCard = document.createElement('article');
+  activityCard.className = 'card activity-only-card';
+  activityCard.innerHTML = '<div class="card-title"><span class="title-icon">✧</span><div><h3>กิจกรรม งานอดิเรก และกีฬา</h3><p>Activities, hobbies & sports</p></div></div>';
+  activityCard.append(activitiesField);
+  const referenceTitle = activityReferenceCard.querySelector('.card-title h3');
+  const referenceSubtitle = activityReferenceCard.querySelector('.card-title p');
+  if (referenceTitle) referenceTitle.textContent = 'บุคคลอ้างอิง';
+  if (referenceSubtitle) referenceSubtitle.textContent = 'References · ไม่ใช่ญาติหรือเพื่อน';
+  return activityCard;
 }
 
-function goToStep(step) {
-  currentStep = Math.max(1, Math.min(11, step));
-  cards.forEach(card => {
-    const sections = (card.dataset.sections || '').split(',');
-    card.classList.toggle('section-visible', sections.includes(String(currentStep)));
-  });
+function setActiveSection(step) {
+  currentStep = step;
   steps.forEach(item => {
     const value = +item.dataset.step;
     item.classList.toggle('active', value === currentStep);
-    item.classList.toggle('done', value < currentStep);
+    item.classList.remove('done');
   });
-  const [title, description] = sectionMeta[currentStep - 1];
-  document.querySelector('#sectionNumber').textContent = `SECTION ${String(currentStep).padStart(2, '0')}`;
-  document.querySelector('#sectionTitle').textContent = title;
-  document.querySelector('#sectionDescription').textContent = description;
-  prevBtn.hidden = currentStep === 1;
-  nextBtn.hidden = currentStep === 11;
-  submitBtn.hidden = currentStep !== 11;
-  setSpecialSectionModes();
   if (currentStep === 11) updateReview();
-  document.querySelector('.application-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildOnePage() {
+  const activityCard = makeActivitiesCard();
+  const sectionCards = [
+    [cardWith('position')],
+    [cardWith('firstName')],
+    [contactAddressCard],
+    [familyCard],
+    [cardWith('eduLevel[]')],
+    [cardWith('employer[]')],
+    [cardWith('course[]'), activityCard],
+    [cardWith('englishSpeak'), cardWith('sourceType')],
+    [activityReferenceCard],
+    [cardWith('relative'), cardWith('selfIntroduction')],
+    [document.querySelector('#reviewSummary')?.closest('.card'), cardWith('consent1'), cardWith('hrOfficer')]
+  ];
+  const fragment = document.createDocumentFragment();
+  sectionCards.forEach((sectionItems, index) => {
+    const step = index + 1;
+    const [title, description] = sectionMeta[index];
+    const section = document.createElement('section');
+    section.className = 'onepage-section';
+    section.id = `section-${step}`;
+    section.dataset.step = step;
+    section.innerHTML = `<header class="onepage-section-head"><span>${String(step).padStart(2, '0')}</span><div><p>SECTION ${String(step).padStart(2, '0')}</p><h2>${title}</h2><small>${description}</small></div></header>`;
+    sectionItems.filter(Boolean).forEach(card => {
+      card.dataset.section = step;
+      card.classList.remove('section-visible', 'contact-mode', 'address-mode', 'family-status-mode', 'family-family-mode', 'activities-mode', 'references-mode');
+      section.append(card);
+    });
+    fragment.append(section);
+  });
+  const actions = form.querySelector('.form-actions');
+  form.insertBefore(fragment, actions);
+  form.querySelectorAll('.form-step').forEach(panel => panel.remove());
+
+  const familyDetails = familyCard?.querySelector('details');
+  if (familyDetails) familyDetails.open = true;
+
+  const intro = document.querySelector('.section-context');
+  intro.classList.add('onepage-intro');
+  document.querySelector('#sectionNumber').textContent = 'ONLINE APPLICATION';
+  document.querySelector('#sectionTitle').textContent = 'ใบสมัครงานออนไลน์';
+  document.querySelector('#sectionDescription').textContent = 'กรอกข้อมูลทั้ง 11 หมวดในหน้าเดียว ระบบจะบันทึกร่างให้อัตโนมัติ';
+
+  prevBtn.hidden = true;
+  nextBtn.hidden = true;
+  submitBtn.hidden = false;
+  submitBtn.textContent = 'ตรวจสอบและส่งใบสมัคร';
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActiveSection(+visible.target.dataset.step);
+  }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, .15, .4] });
+  document.querySelectorAll('.onepage-section').forEach(section => observer.observe(section));
+}
+
+function goToStep(step) {
+  const targetStep = Math.max(1, Math.min(11, step));
+  setActiveSection(targetStep);
+  const target = document.querySelector(`#section-${targetStep}`);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (targetStep === 11) updateReview();
 }
 
 function validateStep() {
-  const fields = [...form.querySelectorAll('.card.section-visible [required]:not(:disabled)')]
-    .filter(field => field.offsetParent !== null);
-  let firstInvalid = null;
-  fields.forEach(field => {
-    const invalid = !field.checkValidity();
-    field.classList.toggle('user-invalid', invalid);
-    if (invalid && !firstInvalid) firstInvalid = field;
-  });
+  const firstInvalid = [...form.querySelectorAll('[required]:not(:disabled)')].find(field => !field.checkValidity());
   if (firstInvalid) {
-    firstInvalid.focus();
-    notify('กรุณากรอกข้อมูลที่จำเป็นในหมวดนี้ให้ครบถ้วน');
+    const section = firstInvalid.closest('.onepage-section');
+    if (section) goToStep(+section.dataset.step);
+    requestAnimationFrame(() => firstInvalid.focus());
+    notify('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน');
     return false;
   }
   return true;
@@ -116,9 +145,7 @@ nextBtn.addEventListener('click', () => {
   goToStep(currentStep + 1);
 });
 prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
-steps.forEach(item => item.querySelector('button').addEventListener('click', () => {
-  goToStep(+item.dataset.step);
-}));
+steps.forEach(item => item.querySelector('a').addEventListener('click', () => setActiveSection(+item.dataset.step)));
 document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => goToStep(+btn.dataset.go)));
 
 function serialize() {
@@ -149,7 +176,10 @@ document.querySelector('#saveBtn').addEventListener('click', () => saveDraft());
 let autosaveTimer;
 form.addEventListener('input', () => {
   clearTimeout(autosaveTimer);
-  autosaveTimer = setTimeout(() => saveDraft(false), 900);
+  autosaveTimer = setTimeout(() => {
+    saveDraft(false);
+    updateReview();
+  }, 900);
 });
 
 function restoreDraft() {
@@ -321,9 +351,8 @@ form.addEventListener('submit', event => {
   const firstInvalid = requiredFields.find(field => !field.checkValidity());
   requiredFields.forEach(field => field.classList.toggle('user-invalid', !field.checkValidity()));
   if (firstInvalid) {
-    const card = firstInvalid.closest('.card');
-    const targetSection = +(card?.dataset.sections || '1').split(',')[0];
-    goToStep(targetSection);
+    const section = firstInvalid.closest('.onepage-section');
+    if (section) goToStep(+section.dataset.step);
     requestAnimationFrame(() => firstInvalid.focus());
     notify('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วนก่อนส่งใบสมัคร');
     return;
@@ -334,7 +363,7 @@ form.addEventListener('submit', event => {
   submitBtn.innerHTML = 'ส่งเรียบร้อยแล้ว ✓';
 });
 
-assignSections();
+buildOnePage();
 restoreDraft();
 updateAge();
 updateSpouseFields();
@@ -342,4 +371,5 @@ updateMilitaryOther();
 Object.keys(followUps).forEach(updateFollowUp);
 updateSourceDetail();
 form.querySelectorAll('[name="currentlyWorking[]"]:checked').forEach(updateCurrentWork);
-goToStep(1);
+updateReview();
+setActiveSection(1);

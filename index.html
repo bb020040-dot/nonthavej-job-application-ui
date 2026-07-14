@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ระบบสมัครงานออนไลน์ โรงพยาบาลนนทเวช">
+  <title>สมัครงาน | โรงพยาบาลนนทเวช</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="โรงพยาบาลนนทเวช">
+      <img src="assets/image1.png" alt="ตราโรงพยาบาลนนทเวช">
+      <div><strong>นนทเวช</strong><span>NONTHAVEJ HOSPITAL</span></div>
+    </div>
+    <nav aria-label="เมนูหลัก">
+      <a href="#">เกี่ยวกับเรา</a><a href="#">บริการทางการแพทย์</a><a href="#">ข้อมูลสุขภาพ</a><a class="active" href="#">ร่วมงานกับเรา</a>
+    </nav>
+    <div class="top-actions"><button class="lang">TH⌄</button><span>☎ 02-596-7888</span><button class="outline">ติดต่อโรงพยาบาล</button><button class="search" aria-label="ค้นหา">⌕</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p>CAREERS</p><h1>ร่วมงานกับเรา</h1><div><a href="#">หน้าแรก</a><span>›</span><b>ใบสมัครงาน</b></div>
+    </section>
+
+    <div class="page-head">
+      <div><span class="eyebrow">APPLICATION FOR EMPLOYMENT</span><h2>ใบสมัครงาน</h2><p>กรุณากรอกข้อมูลให้ครบถ้วน ข้อมูลของคุณจะถูกเก็บรักษาอย่างปลอดภัย</p><small class="form-code">แบบฟอร์ม FHMD-096-R04 · โรงพยาบาลนนทเวช</small></div>
+      <div class="draft-state"><span class="pulse"></span><div><b>บันทึกร่างอัตโนมัติ</b><small id="savedTime">ยังไม่มีการแก้ไข</small></div></div>
+    </div>
+
+    <div class="application-shell">
+      <aside class="section-sidebar">
+        <div class="sidebar-heading"><span>ใบสมัครงาน</span><small>APPLICATION FORM</small></div>
+        <ol class="section-nav" aria-label="ส่วนต่างๆ ของใบสมัคร">
+          <li class="active" data-step="1"><button type="button"><span>01</span><b>ตำแหน่งที่สมัคร</b></button></li>
+          <li data-step="2"><button type="button"><span>02</span><b>ข้อมูลส่วนตัว</b></button></li>
+          <li data-step="3"><button type="button"><span>03</span><b>ที่อยู่และสถานภาพ</b></button></li>
+          <li data-step="4"><button type="button"><span>04</span><b>ครอบครัวและผู้ติดต่อฉุกเฉิน</b></button></li>
+          <li data-step="5"><button type="button"><span>05</span><b>ประวัติการศึกษา</b></button></li>
+          <li data-step="6"><button type="button"><span>06</span><b>ประวัติการทำงาน</b></button></li>
+          <li data-step="7"><button type="button"><span>07</span><b>การฝึกอบรมและกิจกรรม</b></button></li>
+          <li data-step="8"><button type="button"><span>08</span><b>ทักษะและความสามารถ</b></button></li>
+          <li data-step="9"><button type="button"><span>09</span><b>บุคคลอ้างอิง</b></button></li>
+          <li data-step="10"><button type="button"><span>10</span><b>แบบสอบถามและแนะนำตัว</b></button></li>
+          <li data-step="11"><button type="button"><span>11</span><b>ความยินยอมและยืนยันข้อมูล</b></button></li>
+        </ol>
+        <div class="sidebar-save"><span class="pulse"></span><div><small>บันทึกร่างอัตโนมัติ</small><b id="sidebarSavedTime">ยังไม่มีการแก้ไข</b></div></div>
+        <p class="sidebar-preview-note">กดเลือกหมวดใดก็ได้เพื่อดูดีไซน์ โดยไม่ต้องกรอกข้อมูลก่อน</p>
+      </aside>
+      <div class="application-content">
+        <div class="section-context"><span id="sectionNumber">SECTION 01</span><h2 id="sectionTitle">ตำแหน่งที่สมัคร</h2><p id="sectionDescription">ข้อมูลตำแหน่งและรูปแบบการจ้างงานที่ต้องการ</p></div>
+
+    <form id="applicationForm" novalidate>
+      <section class="form-step active" data-panel="1">
+        <article class="card intro-card">
+          <div class="card-title"><span class="title-icon">✦</span><div><h3>ตำแหน่งที่ต้องการสมัคร</h3><p>Position required</p></div><span class="required-note">* ข้อมูลจำเป็น</span></div>
+          <div class="grid cols-3">
+            <label class="field span-2 required">ตำแหน่งที่สมัคร <small>Position</small><select name="position" required><option value="">เลือกตำแหน่ง</option><option>พยาบาลวิชาชีพ</option><option>ผู้ช่วยพยาบาล</option><option>เจ้าหน้าที่บริการผู้ป่วย</option><option>เจ้าหน้าที่ธุรการ</option><option>เจ้าหน้าที่เทคโนโลยีสารสนเทศ</option><option>อื่นๆ</option></select></label>
+            <label class="field">เงินเดือนที่ต้องการ <small>Expected salary</small><div class="suffix"><input name="salary" type="number" min="0" placeholder="35,000"><span>บาท/เดือน</span></div></label>
+          </div>
+          <div class="choice-row"><span>ประเภทการจ้างงาน</span><label><input type="radio" name="employmentType" value="full-time" checked> พนักงานประจำ</label><label><input type="radio" name="employmentType" value="part-time"> พนักงานนอกเวลา</label></div>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="title-icon">⌁</span><div><h3>ทราบข่าวการสมัครงานจาก</h3><p>How did you hear about this position?</p></div></div>
+          <div class="source-choice"><label><input type="radio" name="sourceType" value="website" checked> Website</label><label><input type="radio" name="sourceType" value="employee"> พนักงานแนะนำ</label><label><input type="radio" name="sourceType" value="social"> Social Media</label><label><input type="radio" name="sourceType" value="other"> อื่นๆ</label></div>
+          <label class="field source-detail">โปรดระบุรายละเอียด<input name="sourceDetail" placeholder="ชื่อเว็บไซต์ ชื่อพนักงาน หรือช่องทางที่ทราบข่าว"></label>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="title-icon">♙</span><div><h3>ข้อมูลส่วนตัว</h3><p>Personal information</p></div></div>
+          <div class="identity-layout">
+            <label class="photo-upload"><input type="file" accept="image/*" id="photoInput"><span id="photoPreview">＋</span><b>เพิ่มรูปถ่าย</b><small>JPG หรือ PNG ไม่เกิน 5 MB</small></label>
+            <div class="grid cols-4">
+              <label class="field required">คำนำหน้า<select required name="title"><option value="">เลือก</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></label>
+              <label class="field required">ชื่อ<input required name="firstName" placeholder="ชื่อภาษาไทย"></label>
+              <label class="field required">นามสกุล<input required name="lastName" placeholder="นามสกุลภาษาไทย"></label>
+              <label class="field">ชื่อเล่น<input name="nickname" placeholder="ชื่อเล่น"></label>
+              <label class="field required">วันเดือนปีเกิด<input required type="date" name="birthDate"></label>
+              <label class="field">อายุ <small>คำนวณอัตโนมัติ</small><input type="number" name="age" min="15" max="80" placeholder="ปี" readonly></label>
+              <label class="field">ส่วนสูง<input type="number" name="height" placeholder="ซม."></label>
+              <label class="field">น้ำหนัก<input type="number" name="weight" placeholder="กก."></label>
+              <label class="field">ศาสนา<input name="religion" placeholder="ระบุศาสนา"></label>
+              <label class="field required span-2">เลขประจำตัวประชาชน<input required name="idCard" inputmode="numeric" maxlength="13" placeholder="0-0000-00000-00-0"></label>
+              <label class="field">วันหมดอายุ<input type="date" name="idExpiry"></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title"><span class="title-icon">◫</span><div><h3>ข้อมูลการติดต่อและที่อยู่</h3><p>Contact & address</p></div></div>
+          <div class="grid cols-3">
+            <label class="field">โทรศัพท์<input name="telephone" type="tel" placeholder="02-000-0000"></label>
+            <label class="field required">โทรศัพท์มือถือ<input required name="mobile" type="tel" placeholder="08X-XXX-XXXX"></label>
+            <label class="field required">อีเมล<input required name="email" type="email" placeholder="name@email.com"></label>
+            <label class="field span-3 required">ที่อยู่ปัจจุบัน<textarea required name="presentAddress" rows="3" placeholder="บ้านเลขที่ หมู่ ซอย ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"></textarea></label>
+          </div>
+          <label class="same-address"><input type="checkbox" id="sameAddress"> ที่อยู่ตามทะเบียนบ้านตรงกับที่อยู่ปัจจุบัน</label>
+          <label class="field required">ที่อยู่ตามทะเบียนบ้าน<textarea required name="permanentAddress" rows="3" placeholder="ระบุที่อยู่ตามทะเบียนบ้าน"></textarea></label>
+        </article>
+
+        <article class="card compact">
+          <div class="card-title"><span class="title-icon">♡</span><div><h3>สถานภาพและครอบครัว</h3><p>Family particulars</p></div></div>
+          <div class="grid cols-3">
+            <label class="field">สถานภาพสมรส<select name="marital"><option>โสด</option><option>สมรสจดทะเบียน</option><option>สมรสไม่จดทะเบียน</option><option>หย่า</option><option>หม้าย</option></select></label>
+            <label class="field">สถานภาพทางทหาร<select name="military"><option value="">เลือกสถานะ</option><option>เกณฑ์แล้ว</option><option>ได้รับการยกเว้น</option><option>ยังไม่เกณฑ์</option><option>ไม่เกี่ยวข้อง</option><option>อื่นๆ</option></select></label>
+            <label class="field">จำนวนบุตร<input type="number" min="0" name="children" placeholder="0"></label>
+            <label class="field span-3">รายละเอียดสถานภาพทางทหารอื่นๆ<input name="militaryOther" placeholder="ระบุเพิ่มเติม (ถ้ามี)"></label>
+          </div>
+          <details><summary>เพิ่มข้อมูลคู่สมรส บุตร บิดา มารดา และบุคคลติดต่อฉุกเฉิน</summary>
+            <div class="grid cols-3 detail-grid">
+              <label class="field">ชื่อคู่สมรส<input name="spouseName"></label><label class="field">อาชีพ<input name="spouseJob"></label><label class="field">อายุ<input type="number" name="spouseAge"></label>
+              <label class="field span-2">สถานที่ทำงาน / ที่อยู่บริษัท<input name="spouseCompany"></label><label class="field">โทรศัพท์ที่ทำงาน<input name="spouseWorkPhone"></label>
+              <label class="field span-2">ที่อยู่คู่สมรส<input name="spouseAddress"></label><label class="field">โทรศัพท์ส่วนตัว<input name="spouseHomePhone"></label>
+            </div>
+            <div class="subsection-head"><b>ข้อมูลบุตร</b><small>Name of children</small></div>
+            <div id="childrenList" class="repeat-list">
+              <div class="repeat-item"><div class="repeat-head"><b>บุตร 1</b><button type="button" class="icon-btn remove-row" aria-label="ลบ">×</button></div><div class="grid cols-5"><label class="field">ชื่อบุตร<input name="childName[]"></label><label class="field">วันเกิด<input type="date" name="childBirth[]"></label><label class="field">อายุ<input type="number" name="childAge[]"></label><label class="field">เพศ<select name="childSex[]"><option value="">เลือก</option><option>ชาย</option><option>หญิง</option><option>ไม่ระบุ</option></select></label><label class="field">สถานที่ศึกษา<input name="childSchool[]"></label></div></div>
+            </div>
+            <button type="button" class="add-btn" data-add="children">＋ เพิ่มข้อมูลบุตร</button>
+            <div class="subsection-head"><b>ข้อมูลบิดาและมารดา</b><small>Parents particulars</small></div>
+            <div class="grid cols-4 detail-grid">
+              <label class="field">ชื่อบิดา<input name="fatherName"></label><label class="field">อายุ<input type="number" name="fatherAge"></label><label class="field">อาชีพบิดา<input name="fatherJob"></label><label class="field">สถานที่ทำงาน<input name="fatherOrganization"></label>
+              <label class="field">ชื่อมารดา<input name="motherName"></label><label class="field">อายุ<input type="number" name="motherAge"></label><label class="field">อาชีพมารดา<input name="motherJob"></label><label class="field">สถานที่ทำงาน<input name="motherOrganization"></label>
+            </div>
+            <div class="subsection-head"><b>บุคคลที่ติดต่อได้กรณีเร่งด่วน</b><small>Emergency contact</small></div>
+            <div class="grid cols-4 detail-grid">
+              <label class="field span-2 required">ชื่อผู้ติดต่อฉุกเฉิน<input required name="emergencyName"></label><label class="field span-2 required">ที่อยู่<input required name="emergencyAddress"></label><label class="field span-2 required">ความสัมพันธ์<input required name="emergencyRelationship"></label><label class="field span-2 required">โทรศัพท์<input required name="emergencyPhone"></label>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <section class="form-step" data-panel="2">
+        <article class="card">
+          <div class="card-title"><span class="title-icon">♜</span><div><h3>ประวัติการศึกษา</h3><p>Educational background</p></div></div>
+          <div id="educationList" class="repeat-list">
+            <div class="repeat-item"><div class="repeat-head"><b>การศึกษา 1</b><button type="button" class="icon-btn remove-row" aria-label="ลบ">×</button></div><div class="grid cols-6"><label class="field">ระดับ<select name="eduLevel[]"><option>ประถมศึกษา</option><option>มัธยมศึกษาตอนต้น</option><option>มัธยมศึกษาตอนปลาย</option><option>ปวช.</option><option>ปวส. / อนุปริญญา</option><option selected>ปริญญาตรี</option><option>ปริญญาโท</option><option>อื่นๆ</option></select></label><label class="field span-2">สถาบัน<input name="institution[]" placeholder="ชื่อสถานศึกษา"></label><label class="field">สาขา<input name="major[]"></label><label class="field">วันที่ / ปีที่จบ<input name="graduated[]" placeholder="พ.ศ. 2568"></label><label class="field">เกรดเฉลี่ย<input name="gpa[]" inputmode="decimal" placeholder="3.20"></label></div></div>
+          </div>
+          <button type="button" class="add-btn" data-add="education">＋ เพิ่มประวัติการศึกษา</button>
+        </article>
+        <article class="card">
+          <div class="card-title"><span class="title-icon">▣</span><div><h3>ประวัติการทำงาน</h3><p>เรียงจากปัจจุบันไปอดีต · Employment history</p></div></div>
+          <div id="workList" class="repeat-list">
+              <div class="repeat-item"><div class="repeat-head"><b>สถานที่ทำงาน 1</b><button type="button" class="icon-btn remove-row" aria-label="ลบ">×</button></div><div class="grid cols-4"><label class="field span-2">ชื่อสถานที่ทำงาน<input name="employer[]"></label><label class="field">ลักษณะธุรกิจ<input name="businessType[]"></label><label class="field">ตำแหน่ง<input name="workPosition[]"></label><label class="field">เริ่มงาน<input type="date" name="workFrom[]"></label><label class="field">สิ้นสุด<input type="date" name="workTo[]"></label><label class="field">เงินเดือน<input type="number" name="workSalary[]"></label><label class="same-address current-work"><input type="checkbox" name="currentlyWorking[]" value="yes"> ปัจจุบันยังทำงานอยู่</label><label class="field span-4">สาเหตุที่ออก<textarea rows="2" name="leaveReason[]"></textarea></label></div></div>
+          </div>
+          <button type="button" class="add-btn" data-add="work">＋ เพิ่มประวัติการทำงาน</button>
+        </article>
+        <article class="card">
+          <div class="card-title"><span class="title-icon">◇</span><div><h3>การฝึกอบรม สัมมนา และฝึกงาน</h3><p>Training course activity</p></div></div>
+          <div id="trainingList" class="repeat-list">
+            <div class="repeat-item"><div class="repeat-head"><b>หลักสูตร 1</b><button type="button" class="icon-btn remove-row" aria-label="ลบ">×</button></div><div class="grid cols-3"><label class="field">หลักสูตร / วิชา<input name="course[]"></label><label class="field">สถาบัน / บริษัท<input name="courseInstitution[]"></label><label class="field">ระยะเวลา<input name="coursePeriod[]"></label></div></div>
+          </div><button type="button" class="add-btn" data-add="training">＋ เพิ่มหลักสูตร</button>
+        </article>
+      </section>
+
+      <section class="form-step" data-panel="3">
+        <article class="card">
+          <div class="card-title"><span class="title-icon">A</span><div><h3>ภาษาและคอมพิวเตอร์</h3><p>Language & computer skills</p></div></div>
+          <div class="skill-row"><div><b>ภาษาอังกฤษ</b><small>English</small></div><label>พูด<select name="englishSpeak"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label><label>เขียน<select name="englishWrite"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label></div>
+          <div id="languageList" class="repeat-list language-list"><div class="repeat-item"><div class="repeat-head"><b>ภาษาอื่น 1</b><button type="button" class="icon-btn remove-row" aria-label="ลบ">×</button></div><div class="grid cols-3"><label class="field">ภาษา<input name="otherLanguage[]" placeholder="ระบุภาษา"></label><label class="field">การพูด<select name="otherSpeak[]"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label><label class="field">การเขียน<select name="otherWrite[]"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label></div></div></div>
+          <button type="button" class="add-btn" data-add="languages">＋ เพิ่มภาษา (สูงสุด 6 ภาษา)</button>
+          <div class="skill-row"><div><b>Microsoft Word</b><small>ระดับ 1–6</small></div><label>ระดับ<select name="wordSkill"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label></div>
+          <div class="skill-row"><div><b>Microsoft Excel</b><small>ระดับ 1–6</small></div><label>ระดับ<select name="excelSkill"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label></div>
+          <div class="skill-row"><div><b>Microsoft PowerPoint</b><small>ระดับ 1–6</small></div><label>ระดับ<select name="powerpointSkill"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label></div>
+          <div class="grid cols-2 spaced"><label class="field">โปรแกรมคอมพิวเตอร์อื่นๆ <small>Other</small><input name="computerOtherDetail" placeholder="ระบุโปรแกรมหรือระบบ"></label><label class="field">ระดับความสามารถ<select name="computerOtherSkill"><option>6 — ดีมาก</option><option>5</option><option>4</option><option>3 — ปานกลาง</option><option>2</option><option>1 — ควรพัฒนา</option></select></label></div>
+        </article>
+        <article class="card">
+          <div class="card-title"><span class="title-icon">✧</span><div><h3>กิจกรรม งานอดิเรก และบุคคลอ้างอิง</h3><p>Activities & references</p></div></div>
+          <label class="field">กิจกรรมขณะศึกษา งานอดิเรก หรือกีฬา<textarea rows="3" name="activities"></textarea></label>
+          <h4>บุคคลอ้างอิง <small>(ไม่ใช่ญาติและเพื่อน)</small></h4>
+          <div id="referencesList" class="repeat-list">
+            <div class="repeat-item"><div class="repeat-head"><b>บุคคลอ้างอิง 1</b><button type="button" class="icon-btn remove-row" aria-label="ลบ">×</button></div><div class="grid cols-6"><label class="field">ชื่อ-นามสกุล<input name="refName[]"></label><label class="field">ตำแหน่ง<input name="refPosition[]"></label><label class="field span-2">สถานที่ทำงาน / ที่อยู่ติดต่อ<input name="refOffice[]"></label><label class="field">เกี่ยวข้องเป็น<input name="refRelationship[]"></label><label class="field">โทรศัพท์<input name="refPhone[]"></label></div></div>
+          </div>
+          <button type="button" class="add-btn" data-add="references">＋ เพิ่มบุคคลอ้างอิง</button>
+        </article>
+        <article class="card questions">
+          <div class="card-title"><span class="title-icon">?</span><div><h3>ข้อมูลเพิ่มเติม</h3><p>Additional questions</p></div></div>
+          <div class="question"><div><b>1</b><p>มีญาติพี่น้องทำงานอยู่กับโรงพยาบาลนนทเวชหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="relative" value="yes">มี</label><label><input type="radio" name="relative" value="no" checked>ไม่มี</label></div></div>
+          <label class="field follow-up">หากมี โปรดระบุชื่อและตำแหน่ง<input name="relativeDetail" placeholder="ชื่อ-นามสกุล / ตำแหน่ง"></label>
+          <div class="question"><div><b>2</b><p>สามารถปฏิบัติงานเป็นกะได้หรือไม่?</p></div><div class="segmented"><label><input type="radio" name="shift" value="yes" checked>ได้</label><label><input type="radio" name="shift" value="no">ไม่ได้</label></div></div>
+          <div class="question"><div><b>3</b><p>เคยได้รับการสัมภาษณ์กับโรงพยาบาลนนทเวชหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="interviewed" value="yes">เคย</label><label><input type="radio" name="interviewed" value="no" checked>ไม่เคย</label></div></div>
+          <label class="field follow-up">หากเคย โปรดระบุตำแหน่งที่มาสัมภาษณ์<input name="interviewPosition"></label>
+          <div class="question"><div><b>4</b><p>เคยต้องโทษในคดีอาญาหรือกระทำผิดกฎหมายหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="criminal" value="yes">เคย</label><label><input type="radio" name="criminal" value="no" checked>ไม่เคย</label></div></div>
+          <div class="question"><div><b>5</b><p>เคยถูกลงโทษทางวินัยหรือถูกเลิกจ้างหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="dismissed" value="yes">เคย</label><label><input type="radio" name="dismissed" value="no" checked>ไม่เคย</label></div></div>
+          <div class="question"><div><b>6</b><p>เคยมีโรคเรื้อรัง ปัญหาสุขภาพจิต หรือความบกพร่องทางร่างกายหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="chronic" value="yes">เคย</label><label><input type="radio" name="chronic" value="no" checked>ไม่เคย</label></div></div>
+          <label class="field follow-up">หากมี โปรดระบุรายละเอียด<input name="chronicDetail"></label>
+          <div class="question"><div><b>7</b><p>ใน 5 ปีที่ผ่านมา เคยเจ็บป่วยร้ายแรงหรือได้รับการผ่าตัดหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="operation" value="yes">เคย</label><label><input type="radio" name="operation" value="no" checked>ไม่เคย</label></div></div>
+          <div class="question"><div><b>8</b><p>เคยลองหรือเคยติดยาเสพติดให้โทษหรือไม่?</p></div><div class="segmented"><label><input type="radio" name="drugs" value="yes">เคย</label><label><input type="radio" name="drugs" value="no" checked>ไม่เคย</label></div></div>
+        </article>
+        <article class="card essay">
+          <div class="card-title"><span class="title-icon">✎</span><div><h3>แนะนำตัวให้เรารู้จักคุณมากขึ้น</h3><p>Tell us more about yourself</p></div></div>
+          <label class="field intro-answer">โปรดแนะนำ / อธิบายเกี่ยวกับตัวท่าน เพื่อเป็นข้อมูลในการพิจารณารับเข้าทำงาน<textarea rows="5" name="selfIntroduction" placeholder="แนะนำประสบการณ์ ความสนใจ และเป้าหมายในการทำงานของคุณ"></textarea></label>
+          <div class="grid cols-2"><label class="field">ผลงานที่น่าภาคภูมิใจ<textarea rows="4" name="proudWork"></textarea></label><label class="field">จุดเด่นและจุดที่ต้องพัฒนา<textarea rows="4" name="strengthWeakness"></textarea></label><label class="field">คุณจะพัฒนาตนเองและองค์กรอย่างไร<textarea rows="4" name="development"></textarea></label><label class="field">“ลูกค้า” ในความหมายของคุณคืออะไร<textarea rows="4" name="customer"></textarea></label><label class="field">อธิบายคำว่า Service Mind<textarea rows="4" name="serviceMind"></textarea></label><label class="field">ความหมายของ Customer Focus<textarea rows="4" name="customerFocus"></textarea></label></div>
+        </article>
+      </section>
+
+      <section class="form-step" data-panel="4">
+        <article class="card review-card">
+          <div class="card-title"><span class="title-icon">✓</span><div><h3>ตรวจสอบข้อมูลก่อนส่งใบสมัคร</h3><p>Review your application</p></div></div>
+          <div id="reviewSummary" class="review-grid"></div><button type="button" class="text-btn" data-go="1">แก้ไขข้อมูลส่วนตัว</button>
+        </article>
+        <article class="card consent-card">
+          <div class="card-title"><span class="title-icon">♢</span><div><h3>หนังสือยินยอมและรับรองข้อมูล</h3><p>Privacy consent & declaration</p></div></div>
+          <div class="policy-box"><img src="assets/image2.png" alt="QR Code นโยบายคุ้มครองข้อมูลส่วนบุคคล"><div><b>นโยบายคุ้มครองข้อมูลส่วนบุคคล</b><p>ข้าพเจ้าในฐานะผู้สมัครงานได้รับทราบนโยบายคุ้มครองข้อมูลส่วนบุคคลของโรงพยาบาลนนทเวชเรียบร้อยแล้ว และรับทราบว่าเพื่อประโยชน์ในการดำเนินการ โรงพยาบาลจำเป็นต้องเก็บ รวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลตามรายละเอียดในนโยบายสำหรับบุคลากรทางการแพทย์ พนักงาน และผู้สมัคร</p><p>ข้าพเจ้ารับทราบว่ามีอิสระในการเลือกให้หรือไม่ให้ความยินยอม และยืนยันความประสงค์ในแต่ละรายการด้านล่าง</p><a href="#">อ่านรายละเอียดนโยบาย ↗</a></div></div>
+          <div class="consent-list">
+            <div><p><b>1.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้บริษัทเปิดเผยและส่งต่อข้อมูลส่วนบุคคลทั้งหมดที่ปรากฏในใบสมัครของข้าพเจ้า เพื่อการพิจารณาตำแหน่งงานที่อาจเหมาะสมกับข้าพเจ้า</p><div class="segmented"><label><input required type="radio" name="consent1" value="yes">ยินยอม</label><label><input type="radio" name="consent1" value="no">ไม่ยินยอม</label></div></div>
+            <div><p><b>2.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้บริษัทตรวจสอบประวัติอาชญากรรมของข้าพเจ้า เพื่อให้แน่ใจว่าข้าพเจ้ามีคุณสมบัติและได้รับอนุญาตให้ปฏิบัติหน้าที่ในตำแหน่งที่ได้ตกลงกัน</p><div class="segmented"><label><input required type="radio" name="consent2" value="yes">ยินยอม</label><label><input type="radio" name="consent2" value="no">ไม่ยินยอม</label></div></div>
+            <div><p><b>3.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้บริษัทตรวจสอบประวัติสุขภาพและจิตใจ รวมทั้งเปิดเผยและส่งต่อข้อมูลแก่หน่วยงานรัฐบาลและ/หรือเอกชนที่เกี่ยวข้อง เพื่อคัดกรองสารเสพติดและประเมินความเหมาะสมกับตำแหน่ง</p><div class="segmented"><label><input required type="radio" name="consent3" value="yes">ยินยอม</label><label><input type="radio" name="consent3" value="no">ไม่ยินยอม</label></div></div>
+            <div><p><b>4.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้ข้อมูล และอนุญาตให้บริษัทใช้และเก็บรักษาข้อมูลด้านความเชื่อและการนับถือศาสนา เพื่อรับทราบและจัดสวัสดิการให้เหมาะสมกับความเชื่อของข้าพเจ้า</p><div class="segmented"><label><input required type="radio" name="consent4" value="yes">ยินยอม</label><label><input type="radio" name="consent4" value="no">ไม่ยินยอม</label></div></div>
+            <div><p><b>5.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้บริษัทเก็บบันทึกและใช้ข้อมูลชีวภาพ เช่น ข้อมูลจำลองลายนิ้วมือ ใบหน้า ม่านตา และข้อมูลจาก CCTV เพื่อบันทึกเวลาทำงาน การลา การเข้า-ออกสถานที่ และรักษาความปลอดภัยของทรัพย์สิน</p><div class="segmented"><label><input required type="radio" name="consent5" value="yes">ยินยอม</label><label><input type="radio" name="consent5" value="no">ไม่ยินยอม</label></div></div>
+            <div><p><b>6.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้บริษัทตรวจสอบข้อมูลส่วนบุคคลกับนายจ้างเดิม บุคคลอ้างอิง และสถานศึกษาที่ระบุไว้ เพื่อยืนยันประวัติการทำงาน ผลงาน ความสัมพันธ์ และประสบการณ์ที่ผ่านมา</p><div class="segmented"><label><input required type="radio" name="consent6" value="yes">ยินยอม</label><label><input type="radio" name="consent6" value="no">ไม่ยินยอม</label></div></div>
+            <div><p><b>7.</b> ข้าพเจ้ายินยอมโดยสมัครใจให้บริษัทเปิดเผยและส่งต่อข้อมูลส่วนบุคคลที่ให้ไว้ตามใบสมัครหรือในฐานะบุคลากร ให้กับบริษัทที่ลงนามความร่วมมือกับบริษัท เพื่อใช้ดำเนินการตามภารกิจของบริษัท</p><div class="segmented"><label><input required type="radio" name="consent7" value="yes">ยินยอม</label><label><input type="radio" name="consent7" value="no">ไม่ยินยอม</label></div></div>
+          </div>
+          <div class="declaration-copy">
+            <p>ข้าพเจ้ารับทราบว่า สามารถยกเลิกและเพิกถอนความยินยอมใดๆ ที่ให้ไว้ตามหนังสือยินยอมฉบับนี้ได้ทุกเมื่อ โดยแจ้งความประสงค์ต่อเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคลของบริษัท</p>
+            <p>ข้าพเจ้าขอรับรองว่าข้อความและข้อมูลทั้งหมดเป็นความจริงทุกประการ หากภายหลังโรงพยาบาลนนทเวชตรวจพบว่าข้อความใดเป็นเท็จ ข้าพเจ้ายินยอมให้โรงพยาบาลบอกเลิกการว่าจ้างได้ทันทีโดยไม่ต้องจ่ายค่าชดเชยและค่าบอกกล่าวล่วงหน้า</p>
+            <p>ข้าพเจ้ายินยอมให้โรงพยาบาลนนทเวชจัดเก็บ ใช้งาน และทำลายข้อมูลส่วนบุคคล ตามนโยบายและระเบียบการบริหารงานของโรงพยาบาลนนทเวช</p>
+          </div>
+          <label class="declaration"><input type="checkbox" required name="declaration"><span>ข้าพเจ้าได้อ่าน รับทราบ และรับรองข้อความข้างต้นทั้งหมด</span></label>
+          <div class="grid cols-2"><label class="field required">ชื่อผู้สมัคร (ใช้แทนลายมือชื่อ)<input required name="signature" placeholder="กรอกชื่อ-นามสกุล"></label><label class="field">วันที่สมัคร<input type="date" name="applicationDate"></label></div>
+        </article>
+        <article class="card hr-only">
+          <div class="card-title"><span class="title-icon">HR</span><div><h3>สำหรับเจ้าหน้าที่ทรัพยากรมนุษย์</h3><p>For Human Resource use only</p></div></div>
+          <div class="grid cols-2"><label class="field">ลงชื่อเจ้าหน้าที่<input name="hrOfficer" disabled placeholder="สำหรับเจ้าหน้าที่"></label><label class="field">วันที่<input type="date" name="hrDate" disabled></label></div>
+        </article>
+      </section>
+
+      <div class="form-actions"><button type="button" id="prevBtn" class="secondary" hidden>← ย้อนกลับ</button><div><button type="button" id="saveBtn" class="ghost">บันทึกร่าง</button><button type="button" id="nextBtn" class="primary">ถัดไป <span>→</span></button><button type="submit" id="submitBtn" class="primary" hidden>ส่งใบสมัคร <span>✓</span></button></div></div>
+    </form>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="footer-brand"><div class="brand light"><img src="assets/image1.png" alt=""><div><strong>นนทเวช</strong><span>NONTHAVEJ HOSPITAL</span></div></div><p>ความเอาใจใส่อันมาตรฐาน<br>ระดับสากล</p></div><div><b>ติดต่อเรา</b><a>☎ 02-596-7888</a><a>✉ contact@nonthavej.co.th</a></div><div><b>ร่วมงานกับเรา</b><a>ตำแหน่งงานว่าง</a><a>ขั้นตอนการสมัคร</a><a>นโยบายความเป็นส่วนตัว</a></div><div><b>โรงพยาบาลนนทเวช</b><p>30/8 ถนนงามวงศ์วาน<br>บางเขน เมืองนนทบุรี 11000</p></div></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <script src="script.js"></script>
+</body>
+</html>
